@@ -1,12 +1,12 @@
-package io.camunda.example;
+package org.camunda.community.connector.telegram;
 
 import io.camunda.connector.api.document.Document;
 import io.camunda.connector.api.document.DocumentLinkParameters;
 import io.camunda.connector.api.document.DocumentMetadata;
 import io.camunda.connector.api.document.DocumentReference;
 import io.camunda.connector.api.error.ConnectorException;
-import io.camunda.example.model.DocumentProcessRequest;
-import io.camunda.example.model.DocumentProcessResponse;
+import org.camunda.community.connector.telegram.model.DocumentProcessRequest;
+import org.camunda.community.connector.telegram.model.DocumentProcessResponse;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
@@ -21,7 +21,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ProcessDocumentTest {
 
-  private final MyConnector connector = new MyConnector();
+  private final TelegramConnector connector = new TelegramConnector();
 
   @Test
   void smallDocument_processedInMemory() {
@@ -63,7 +63,7 @@ class ProcessDocumentTest {
   @Test
   void documentExceedingMaxSize_isRejected() {
     var doc = new TestDocument(new byte[0], "huge.bin", "application/octet-stream",
-        MyConnector.MAX_DOCUMENT_SIZE_BYTES + 1);
+        TelegramConnector.MAX_DOCUMENT_SIZE_BYTES + 1);
 
     assertThatThrownBy(() -> connector.processDocument(new DocumentProcessRequest(doc, List.of())))
         .isInstanceOf(ConnectorException.class)

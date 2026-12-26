@@ -1,4 +1,4 @@
-package io.camunda.example.model;
+package org.camunda.community.connector.telegram.model;
 
 import io.camunda.connector.generator.java.annotation.TemplateProperty;
 import io.camunda.connector.generator.java.annotation.TemplateProperty.PropertyType;

@@ -1,4 +1,4 @@
-package io.camunda.example;
+package org.camunda.community.connector.telegram;
 
 import io.camunda.connector.api.annotation.Operation;
 import io.camunda.connector.api.annotation.OutboundConnector;
@@ -8,10 +8,10 @@ import io.camunda.connector.api.error.ConnectorException;
 import io.camunda.connector.api.error.ConnectorRetryExceptionBuilder;
 import io.camunda.connector.api.outbound.OutboundConnectorProvider;
 import io.camunda.connector.generator.java.annotation.ElementTemplate;
-import io.camunda.example.model.DocumentProcessRequest;
-import io.camunda.example.model.DocumentProcessResponse;
-import io.camunda.example.model.EchoRequest;
-import io.camunda.example.model.EchoResponse;
+import org.camunda.community.connector.telegram.model.DocumentProcessRequest;
+import org.camunda.community.connector.telegram.model.DocumentProcessResponse;
+import org.camunda.community.connector.telegram.model.EchoRequest;
+import org.camunda.community.connector.telegram.model.EchoResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,19 +24,19 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Optional;
 
-@OutboundConnector(name = "My Connector", type = "io.camunda:example:1")
+@OutboundConnector(name = "Telegram Connector", type = "io.camunda:telegram:1")
 @ElementTemplate(
-    id = "io.camunda.example.template.v1",
-    name = "My Connector Template",
+    id = "io.camunda.connectors.telegram.v1",
+    name = "Telegram Connector",
     version = 1,
-    description = "This is the description of my connector example.",
+    description = "Send messages and documents to Telegram chats via the Telegram Bot API.",
     icon = "icon.svg",
     documentationRef =
         "https://docs.camunda.io/docs/components/connectors/custom-built-connectors/connector-sdk/"
 )
-public class MyConnector implements OutboundConnectorProvider {
+public class TelegramConnector implements OutboundConnectorProvider {
 
-  private static final Logger LOGGER = LoggerFactory.getLogger(MyConnector.class);
+  private static final Logger LOGGER = LoggerFactory.getLogger(TelegramConnector.class);
 
   // Just for demonstration purposes, retries should be managed properly in a real connector
   private static int RETRIES = 3;

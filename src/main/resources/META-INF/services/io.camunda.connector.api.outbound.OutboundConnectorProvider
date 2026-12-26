@@ -1,1 +1,1 @@
-io.camunda.example.MyConnector
+org.camunda.community.connector.telegram.TelegramConnector

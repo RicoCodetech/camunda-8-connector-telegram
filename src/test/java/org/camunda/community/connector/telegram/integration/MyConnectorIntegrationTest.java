@@ -1,4 +1,4 @@
-package io.camunda.example.integration;
+package org.camunda.community.connector.telegram.integration;
 
 import io.camunda.client.CamundaClient;
 import io.camunda.process.test.api.CamundaSpringProcessTest;

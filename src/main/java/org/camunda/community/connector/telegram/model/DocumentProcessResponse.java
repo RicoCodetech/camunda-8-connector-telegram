@@ -1,4 +1,4 @@
-package io.camunda.example.model;
+package org.camunda.community.connector.telegram.model;
 
 public record DocumentProcessResponse(
     String fileName,

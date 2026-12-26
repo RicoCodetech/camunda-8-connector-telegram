@@ -1,11 +1,11 @@
-package io.camunda.example;
+package org.camunda.community.connector.telegram;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.camunda.connector.runtime.core.outbound.operation.ConnectorOperations;
 import io.camunda.connector.runtime.core.outbound.operation.OutboundConnectorOperationFunction;
 import io.camunda.connector.runtime.test.outbound.OutboundConnectorContextBuilder;
 import io.camunda.connector.validation.impl.DefaultValidationProvider;
-import io.camunda.example.model.EchoResponse;
+import org.camunda.community.connector.telegram.model.EchoResponse;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
@@ -21,7 +21,7 @@ class MyConnectorTest {
 
   @Test
   void echoOperation_returnsExpectedResponse() {
-    var connector = new MyConnector();
+    var connector = new TelegramConnector();
     var operations =
         ConnectorOperations.from(connector, new ObjectMapper(), new DefaultValidationProvider());
     var function = new OutboundConnectorOperationFunction(operations);

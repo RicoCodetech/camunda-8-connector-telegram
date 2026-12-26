@@ -1,4 +1,4 @@
-package io.camunda.example;
+package org.camunda.community.connector.telegram;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
