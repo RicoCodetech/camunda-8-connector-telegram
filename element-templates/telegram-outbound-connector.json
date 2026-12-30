@@ -108,6 +108,97 @@
     },
     "type" : "Text"
   }, {
+    "id" : "sendMessage:chatId",
+    "label" : "Chat ID",
+    "description" : "Target chat: a numeric identifier, @username or @channelusername",
+    "optional" : false,
+    "constraints" : {
+      "notEmpty" : true
+    },
+    "feel" : "optional",
+    "group" : "message",
+    "binding" : {
+      "name" : "chatId",
+      "type" : "zeebe:input"
+    },
+    "condition" : {
+      "allMatch" : [ {
+        "property" : "operation",
+        "equals" : "sendMessage",
+        "type" : "simple"
+      } ]
+    },
+    "type" : "String"
+  }, {
+    "id" : "sendMessage:text",
+    "label" : "Text",
+    "description" : "Message text; how it is formatted is controlled by Parse mode",
+    "optional" : false,
+    "constraints" : {
+      "notEmpty" : true
+    },
+    "feel" : "optional",
+    "group" : "message",
+    "binding" : {
+      "name" : "text",
+      "type" : "zeebe:input"
+    },
+    "condition" : {
+      "allMatch" : [ {
+        "property" : "operation",
+        "equals" : "sendMessage",
+        "type" : "simple"
+      } ]
+    },
+    "type" : "Text"
+  }, {
+    "id" : "sendMessage:parseMode",
+    "label" : "Parse mode",
+    "description" : "How Telegram interprets the text: HTML, MarkdownV2 or Markdown (legacy)",
+    "optional" : true,
+    "group" : "message",
+    "binding" : {
+      "name" : "parseMode",
+      "type" : "zeebe:input"
+    },
+    "condition" : {
+      "allMatch" : [ {
+        "property" : "operation",
+        "equals" : "sendMessage",
+        "type" : "simple"
+      } ]
+    },
+    "type" : "Dropdown",
+    "choices" : [ {
+      "name" : "HTML",
+      "value" : "HTML"
+    }, {
+      "name" : "MarkdownV2",
+      "value" : "MARKDOWN_V2"
+    }, {
+      "name" : "Markdown (legacy)",
+      "value" : "MARKDOWN"
+    } ]
+  }, {
+    "id" : "sendMessage:disableNotification",
+    "label" : "Disable notification",
+    "description" : "Sends the message silently (no sound) when set to true",
+    "optional" : true,
+    "feel" : "static",
+    "group" : "message",
+    "binding" : {
+      "name" : "disableNotification",
+      "type" : "zeebe:input"
+    },
+    "condition" : {
+      "allMatch" : [ {
+        "property" : "operation",
+        "equals" : "sendMessage",
+        "type" : "simple"
+      } ]
+    },
+    "type" : "Boolean"
+  }, {
     "id" : "operation",
     "label" : "Operation",
     "description" : "The operation to execute",
@@ -127,6 +218,9 @@
     }, {
       "name" : "Process document",
       "value" : "processDocument"
+    }, {
+      "name" : "Send message",
+      "value" : "sendMessage"
     } ]
   }, {
     "id" : "addTwoNumbers:A",
@@ -161,31 +255,9 @@
     },
     "type" : "Number"
   }, {
-    "id" : "echo:authentication.user",
-    "label" : "Username",
-    "description" : "The username for authentication",
-    "optional" : false,
-    "constraints" : {
-      "notEmpty" : true
-    },
-    "feel" : "optional",
-    "group" : "authentication",
-    "binding" : {
-      "name" : "authentication.user",
-      "type" : "zeebe:input"
-    },
-    "condition" : {
-      "allMatch" : [ {
-        "property" : "operation",
-        "equals" : "echo",
-        "type" : "simple"
-      } ]
-    },
-    "type" : "String"
-  }, {
     "id" : "echo:authentication.token",
-    "label" : "Token",
-    "description" : "The token for authentication",
+    "label" : "Bot token",
+    "description" : "Telegram bot token, referenced as a Camunda secret (e.g. {{secrets.TELEGRAM_BOT_TOKEN}})",
     "optional" : false,
     "constraints" : {
       "notEmpty" : true
@@ -200,6 +272,28 @@
       "allMatch" : [ {
         "property" : "operation",
         "equals" : "echo",
+        "type" : "simple"
+      } ]
+    },
+    "type" : "String"
+  }, {
+    "id" : "sendMessage:authentication.token",
+    "label" : "Bot token",
+    "description" : "Telegram bot token, referenced as a Camunda secret (e.g. {{secrets.TELEGRAM_BOT_TOKEN}})",
+    "optional" : false,
+    "constraints" : {
+      "notEmpty" : true
+    },
+    "feel" : "optional",
+    "group" : "authentication",
+    "binding" : {
+      "name" : "authentication.token",
+      "type" : "zeebe:input"
+    },
+    "condition" : {
+      "allMatch" : [ {
+        "property" : "operation",
+        "equals" : "sendMessage",
         "type" : "simple"
       } ]
     },

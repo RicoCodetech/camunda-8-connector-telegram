@@ -30,7 +30,7 @@ class MyConnectorTest {
         OutboundConnectorContextBuilder.create()
             .variables(Map.of(
                 "message", "hello",
-                "authentication", Map.of("user", "alice", "token", "t-123")))
+                "authentication", Map.of("token", "t-123")))
             .header("operation", "echo")
             .build();
 
