@@ -14,9 +14,6 @@
     "value" : "bpmn:ServiceTask"
   },
   "groups" : [ {
-    "id" : "document",
-    "label" : "Document"
-  }, {
     "id" : "message",
     "label" : "Message"
   }, {
@@ -45,68 +42,6 @@
       "type" : "zeebe:taskDefinition"
     },
     "type" : "Hidden"
-  }, {
-    "id" : "processDocument:document",
-    "label" : "Document",
-    "description" : "The document to process. Bound automatically from a process variable holding a document reference.",
-    "optional" : false,
-    "constraints" : {
-      "notEmpty" : true
-    },
-    "feel" : "optional",
-    "group" : "document",
-    "binding" : {
-      "name" : "document",
-      "type" : "zeebe:input"
-    },
-    "condition" : {
-      "allMatch" : [ {
-        "property" : "operation",
-        "equals" : "processDocument",
-        "type" : "simple"
-      } ]
-    },
-    "type" : "String"
-  }, {
-    "id" : "processDocument:additionalDocuments",
-    "label" : "Additional documents",
-    "description" : "Optional list of further documents processed alongside the primary one.",
-    "optional" : true,
-    "feel" : "optional",
-    "group" : "document",
-    "binding" : {
-      "name" : "additionalDocuments",
-      "type" : "zeebe:input"
-    },
-    "condition" : {
-      "allMatch" : [ {
-        "property" : "operation",
-        "equals" : "processDocument",
-        "type" : "simple"
-      } ]
-    },
-    "type" : "String"
-  }, {
-    "id" : "echo:message",
-    "label" : "Message",
-    "optional" : false,
-    "constraints" : {
-      "notEmpty" : true
-    },
-    "feel" : "optional",
-    "group" : "message",
-    "binding" : {
-      "name" : "message",
-      "type" : "zeebe:input"
-    },
-    "condition" : {
-      "allMatch" : [ {
-        "property" : "operation",
-        "equals" : "echo",
-        "type" : "simple"
-      } ]
-    },
-    "type" : "Text"
   }, {
     "id" : "sendMessage:chatId",
     "label" : "Chat ID",
@@ -202,80 +137,13 @@
     "id" : "operation",
     "label" : "Operation",
     "description" : "The operation to execute",
-    "value" : "addTwoNumbers",
+    "value" : "sendMessage",
     "group" : "operation",
     "binding" : {
       "key" : "operation",
       "type" : "zeebe:taskHeader"
     },
-    "type" : "Dropdown",
-    "choices" : [ {
-      "name" : "Add two numbers",
-      "value" : "addTwoNumbers"
-    }, {
-      "name" : "Echo message",
-      "value" : "echo"
-    }, {
-      "name" : "Process document",
-      "value" : "processDocument"
-    }, {
-      "name" : "Send message",
-      "value" : "sendMessage"
-    } ]
-  }, {
-    "id" : "addTwoNumbers:A",
-    "label" : "A",
-    "group" : "operation",
-    "binding" : {
-      "name" : "A",
-      "type" : "zeebe:input"
-    },
-    "condition" : {
-      "allMatch" : [ {
-        "property" : "operation",
-        "equals" : "addTwoNumbers",
-        "type" : "simple"
-      } ]
-    },
-    "type" : "Number"
-  }, {
-    "id" : "addTwoNumbers:B",
-    "label" : "B",
-    "group" : "operation",
-    "binding" : {
-      "name" : "B",
-      "type" : "zeebe:input"
-    },
-    "condition" : {
-      "allMatch" : [ {
-        "property" : "operation",
-        "equals" : "addTwoNumbers",
-        "type" : "simple"
-      } ]
-    },
-    "type" : "Number"
-  }, {
-    "id" : "echo:authentication.token",
-    "label" : "Bot token",
-    "description" : "Telegram bot token, referenced as a Camunda secret (e.g. {{secrets.TELEGRAM_BOT_TOKEN}})",
-    "optional" : false,
-    "constraints" : {
-      "notEmpty" : true
-    },
-    "feel" : "optional",
-    "group" : "authentication",
-    "binding" : {
-      "name" : "authentication.token",
-      "type" : "zeebe:input"
-    },
-    "condition" : {
-      "allMatch" : [ {
-        "property" : "operation",
-        "equals" : "echo",
-        "type" : "simple"
-      } ]
-    },
-    "type" : "String"
+    "type" : "Hidden"
   }, {
     "id" : "sendMessage:authentication.token",
     "label" : "Bot token",
