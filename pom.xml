@@ -3,7 +3,7 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <name>Camunda 8 Telegram Connector</name>
+  <name>Camunda 8 Telegram Bot Connector</name>
   <description>Outbound Camunda 8 connector for the Telegram Bot API</description>
   <groupId>org.camunda.community</groupId>
   <artifactId>camunda-8-connector-telegram</artifactId>
@@ -160,7 +160,7 @@
               <connectorClass>org.camunda.community.connector.telegram.TelegramConnector</connectorClass>
               <files>
                 <file>
-                  <templateId>io.camunda.connectors.telegram.v1</templateId>
+                  <templateId>io.camunda.connectors.telegram.outbound.v1</templateId>
                   <templateFileName>telegram-outbound-connector.json</templateFileName>
                 </file>
               </files>

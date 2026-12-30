@@ -16,10 +16,10 @@ import org.slf4j.LoggerFactory;
 
 import java.net.URI;
 
-@OutboundConnector(name = "Telegram Connector", type = "io.camunda:telegram:1")
+@OutboundConnector(name = "Telegram Bot Connector", type = "io.camunda:telegram:1")
 @ElementTemplate(
-    id = "io.camunda.connectors.telegram.v1",
-    name = "Telegram Connector",
+    id = "io.camunda.connectors.telegram.outbound.v1",
+    name = "Telegram Bot Connector",
     version = 1,
     description = "Send messages and documents to Telegram chats via the Telegram Bot API.",
     icon = "icon.svg",
